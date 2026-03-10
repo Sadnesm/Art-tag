@@ -1,6 +1,14 @@
 import React, { useState, useEffect } from 'react';
 import { fetchImages, uploadImage } from './api';
 
+const getImageUrl = (path) => {
+    if (!path) return '';
+    if (path.startsWith('http')) return path;
+    
+    const baseUrl = import.meta.env.VITE_API_URL.replace('/api/', '');
+    return `${baseUrl}${path}`;
+};
+
 function App() {
     const [images, setImages] = useState([]);
     const [loading, setLoading] = useState(false);
@@ -145,7 +153,7 @@ function App() {
                             <div key={img.id} className="break-inside-avoid group relative bg-white rounded-3xl shadow-sm border border-gray-100 overflow-hidden hover:shadow-xl hover:-translate-y-1 transition-all duration-300">
                                 <div className="relative overflow-hidden">
                                     <img 
-                                        src={img.image} 
+                                        src={getImageUrl(img.image)}
                                         alt={img.title} 
                                         className="w-full h-auto object-cover transition-transform duration-500 group-hover:scale-105"
                                         loading="lazy"

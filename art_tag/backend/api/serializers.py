@@ -11,6 +11,7 @@ class ImagePostSerializer(serializers.ModelSerializer):
     tag_names = serializers.ListField(
         child=serializers.CharField(), write_only=True, required=False
     )
+    image = serializers.ImageField(use_url=True)
 
     class Meta:
         model = ImagePost
